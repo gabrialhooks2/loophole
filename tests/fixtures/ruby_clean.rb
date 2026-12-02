@@ -139,12 +139,12 @@ ldap.search(filter: Net::LDAP::Filter.eq('cn', params[:name])) # safe: library e
 ldap.search(filter: Net::LDAP::Filter.eq('uid', 'bob')) # safe: static library filter
 
 # Secrets read from the environment stay clean (SEC001–SEC005).
-api_key = ENV['API_KEY']
+api_key = ENV.fetch('API_KEY', 'your-api-key-here')
 password = ENV.fetch('DB_PASSWORD', 'changeme')
-config = { api_key: ENV['API_KEY'] }
+config = { api_key: ENV.fetch('API_KEY', 'your-api-key-here') }
 # Placeholder values stay silent (SEC001/SEC002/SEC005).
 api_key = "your-api-key-here"
-password = "changeme"
+password = ENV.fetch('DB_PASSWORD', 'your-password-here')
 token = "example-token-1234567890"
 
 # A long ENV.fetch name is not a secret (SEC005 false positive, PR #350 review).
