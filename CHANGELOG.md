@@ -15,7 +15,8 @@ All notable changes to Loophalt (formerly Loophole) are documented here.
   (`"key" =>`), bracket-index assignment (`config[:key] =`) and
   or-assign (`@key ||=`); a hardcoded fallback after `ENV["K"] ||`
   is still flagged, and a long `ENV.fetch("NAME")` name no longer
-  fires SEC005.
+  fires SEC005. (Rebased onto upstream main e01206c; no behaviour
+  change — resolves the conflict with EVAL006 and REDOS001 Ruby.)
 - **DESER003 extended to Oj.load (fixes #310)** — `Oj.load` /
   `Oj.object_load` in `:auto` / `:object` mode on dynamic or
   tainted input now fire DESER003 (high on user-controlled input,
